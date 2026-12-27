@@ -1594,10 +1594,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
               <span class="font-label text-label-sm uppercase">Motivasi Hari Ini</span>
             </div>
             <div class="flex items-center gap-sm shrink-0">
-              <button id="open-quick-edit-btn" data-open-quick-edit="true" type="button" class="inline-flex items-center gap-xs font-label text-label-sm text-edit-link dark:text-dark-primary hover:underline">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
-                <span>Ubah</span>
-              </button>
+              
             </div>
           </div>
 
@@ -1715,7 +1712,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
             <span class="w-9 h-9 rounded-[12px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
             </span>
-            <h2 id="quick-edit-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ubah Profil &amp; Motivasi</h2>
+            <h2 id="quick-edit-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ubah Profil &amp; Target</h2>
           </div>
           <button id="close-quick-edit-btn" type="button" aria-label="Tutup panel ubah" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
@@ -1745,10 +1742,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
             <input id="qe-score" type="text" inputmode="numeric" placeholder="Contoh: 750" class="w-full px-lg py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
           </label>
 
-          <label class="flex flex-col gap-xs w-full">
-            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">MOTIVASI HARI INI</span>
-            <textarea id="qe-motivation" rows="2" placeholder="Tulis kata penyemangatmu..." class="w-full px-lg py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
-          </label>
+          
 
           <div class="flex items-center gap-md pt-xs">
             <button id="cancel-quick-edit-btn" type="button" class="flex-1 py-md px-lg rounded-[12px] bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-high">
@@ -1853,10 +1847,17 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
           <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">TANGGAL</span>
           <input id="study-date" type="date" required class="w-full px-md py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
         </label>
-<label class="flex flex-col gap-xs">
-          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">DURASI BELAJAR (JAM)</span>
-          <input id="study-duration-hours" required type="number" step="0.1" min="0" placeholder="Contoh: 1.5" inputmode="decimal" class="w-full px-md py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
-        </label>
+<div id="duration-field" class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="duration-label" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">DURASI BELAJAR (JAM)</span>
+          <div role="group" aria-label="Mode input waktu" class="inline-flex p-[3px] rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" id="dur-mode-hours" aria-pressed="true" onclick="window.setDurationMode('hours')" class="px-md py-xs rounded-full font-label text-label-md font-bold transition-colors bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">Jam</button>
+            <button type="button" id="dur-mode-minutes" aria-pressed="false" onclick="window.setDurationMode('minutes')" class="px-md py-xs rounded-full font-label text-label-md font-bold transition-colors text-light-on-surface-variant dark:text-dark-on-surface-variant">Menit</button>
+          </div>
+        </div>
+        <input id="study-duration-hours" type="number" step="0.1" min="0" placeholder="Contoh: 1.5" inputmode="decimal" required class="w-full px-md py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-low focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        <p id="duration-hint" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Contoh: 1,5 jam = 90 menit</p>
+      </div>
 
         <!-- Lokasi Belajar -->
         <label class="flex flex-col gap-xs">
@@ -2934,7 +2935,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
     if (tabNum === 4) updateSubjectDropdowns();
     { const af = document.querySelector('button[title="Tambah Belajar Harian"]'); if (af) af.classList.toggle("hidden", tabNum === 4); }
     if (tabNum === 9) renderNotifSettings();
-    if (tabNum === 4) { syncStudyPicker(); const sd = document.getElementById("study-date"); if (sd && !sd.value) sd.value = localDate(new Date()); }
+    if (tabNum === 4) { refreshDurationMode(); syncStudyPicker(); const sd = document.getElementById("study-date"); if (sd && !sd.value) sd.value = localDate(new Date()); }
     if (tabNum === 5) {
       updateSubjectDropdowns();
       renderMistakes();
@@ -3003,7 +3004,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
     const totalHours = logs.reduce((acc, curr) => acc + (parseFloat(String(curr.durationHours)) || 0), 0);
     const totalQuestions = logs.reduce((acc, curr) => acc + (parseInt(String(curr.questions)) || 0), 0);
     const timeEl = document.getElementById("dash-total-time");
-    if (timeEl) timeEl.innerText = `${totalHours.toFixed(1)} Jam`;
+    if (timeEl) timeEl.innerText = `${fmtHours(totalHours)} Jam`;
     const qEl = document.getElementById("dash-total-questions");
     if (qEl) qEl.innerText = `${totalQuestions} Soal`;
     const utbkTOs = (appData.toLogs || []).filter((t) => t.type === "utbk");
@@ -3232,7 +3233,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
         </div>
         <div class="space-y-0.5">
           <div class="text-[9px] font-bold ${textColor} truncate">${badgeText}</div>
-          ${totalHours > 0 ? `<div class="text-[9px] text-slate-400 font-semibold">${totalHours.toFixed(1)}j</div>` : ""}
+          ${totalHours > 0 ? `<div class="text-[9px] text-slate-400 font-semibold">${fmtHours(totalHours)}j</div>` : ""}
         </div>
       </div>`;
     }
@@ -3292,7 +3293,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
         <div class="flex justify-between items-center font-bold text-slate-800 dark:text-slate-200">
           <span>\u{1F4D6} ${l.category}</span>
           <div class="flex items-center gap-2">
-            <span class="text-emerald-500 mr-2 font-bold">${l.durationHours} Jam</span>
+            <span class="text-emerald-500 mr-2 font-bold">${fmtHours(l.durationHours)} Jam</span>
             <button onclick="window.editCalendarLog(${l.id})" class="text-indigo-500 hover:text-indigo-400" title="Edit"><i class="fas fa-edit"></i></button>
             <button onclick="window.confirmDeleteCal(${l.id})" class="text-rose-500 hover:text-rose-400" title="Hapus"><i class="fas fa-trash-alt"></i></button>
           </div>
@@ -3486,6 +3487,43 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
     const fab = $b("reset-log-fab"); if (fab) fab.addEventListener("click", () => { form.reset(); const sd = $b("study-date"); if (sd) sd.value = localDate(new Date()); toggleStudyPicker(false); const f = $b("study-duration-hours"); if (f) f.focus(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initStudySwipe); else initStudySwipe();
+  /* ===== Waktu belajar: mode Jam / Menit (disimpan selalu dalam jam) ===== */
+  let durMode = "hours";
+  const fmtHours = (h) => Number((parseFloat(h) || 0).toFixed(2)).toString().replace(".", ",");
+  function durationHoursValue() {
+    const raw = parseFloat(String(document.getElementById("study-duration-hours").value).replace(",", "."));
+    if (!(raw >= 0)) return 0;
+    return durMode === "minutes" ? Math.round(raw / 60 * 1000) / 1000 : raw;
+  }
+  function updateDurationHint() {
+    const el = document.getElementById("duration-hint"), v = parseFloat(String(document.getElementById("study-duration-hours").value).replace(",", ".")); if (!el) return;
+    if (durMode === "minutes") el.textContent = v > 0 ? v + " menit = " + fmtHours(v / 60) + " jam. Tersimpan otomatis dalam jam." : "Isi dalam menit, otomatis dikonversi ke jam. Contoh: 45 menit = 0,75 jam";
+    else el.textContent = v > 0 ? fmtHours(v) + " jam = " + Math.round(v * 60) + " menit" : "Contoh: 1,5 jam = 90 menit";
+  }
+  function setDurationMode(mode, persist) {
+    const inp = document.getElementById("study-duration-hours"); if (!inp) return;
+    const old = parseFloat(String(inp.value).replace(",", "."));
+    if (mode !== durMode && old > 0) inp.value = mode === "minutes" ? String(Math.round(old * 60)) : String(Number((old / 60).toFixed(2)));
+    durMode = mode;
+    inp.step = mode === "minutes" ? "1" : "0.1"; inp.placeholder = mode === "minutes" ? "Contoh: 45" : "Contoh: 1.5"; inp.min = "0";
+    inp.inputMode = mode === "minutes" ? "numeric" : "decimal";
+    document.getElementById("duration-label").textContent = mode === "minutes" ? "DURASI BELAJAR (MENIT)" : "DURASI BELAJAR (JAM)";
+    [["dur-mode-hours", "hours"], ["dur-mode-minutes", "minutes"]].forEach(([id, m]) => {
+      const b = document.getElementById(id), on = m === mode; b.setAttribute("aria-pressed", String(on));
+      ["bg-light-primary", "text-light-on-primary", "dark:bg-dark-primary", "dark:text-dark-on-primary"].forEach((c) => b.classList.toggle(c, on));
+      ["text-light-on-surface-variant", "dark:text-dark-on-surface-variant"].forEach((c) => b.classList.toggle(c, !on));
+    });
+    if (persist !== false) { appData.prefs = appData.prefs || {}; appData.prefs.durMode = mode; saveAppData(); }
+    updateDurationHint();
+  }
+  function refreshDurationMode() {
+    const want = appData.prefs && appData.prefs.durMode === "minutes" ? "minutes" : "hours", inp = document.getElementById("study-duration-hours");
+    if (want !== durMode && inp && !inp.value) setDurationMode(want, false); else updateDurationHint();
+  }
+  (function () {
+    const hook = () => { const i = document.getElementById("study-duration-hours"); if (i) i.addEventListener("input", updateDurationHint); const f = document.getElementById("study-form"); if (f) f.addEventListener("reset", () => setTimeout(updateDurationHint, 0)); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook); else hook();
+  })();
   async function saveStudySession(e) {
     e.preventDefault();
     try {
@@ -3493,7 +3531,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
       const newLog = {
         id: editId ? parseInt(editId) : Date.now(),
         date: document.getElementById("study-date").value,
-        durationHours: document.getElementById("study-duration-hours").value,
+        durationHours: String(durationHoursValue()),
         location: document.getElementById("study-location").value,
         category: document.getElementById("study-category").value,
         questions: document.getElementById("study-questions").value,
@@ -5241,7 +5279,7 @@ function drawCharacter(t) {
     const m = document.getElementById("quick-edit-modal"), c = document.getElementById("quick-edit-card"); if (!m) return;
     clearTimeout(qeTimer); const p = appData.profile || {};
     document.getElementById("qe-name").value = p.name || ""; document.getElementById("qe-univ").value = p.univ || ""; document.getElementById("qe-major").value = p.major || "";
-    document.getElementById("qe-score").value = p.targetScore || ""; document.getElementById("qe-motivation").value = stripQ(p.motivation);
+    document.getElementById("qe-score").value = p.targetScore || "";
     m.hidden = false; m.classList.remove("anim-backdrop-out"); c.classList.remove("anim-sheet-exit"); m.classList.add("anim-backdrop-in"); c.classList.add("anim-sheet-enter");
   }
   function closeQuickEdit() {
@@ -5251,7 +5289,7 @@ function drawCharacter(t) {
   }
   function saveQuickEdit() {
     const v = (id) => document.getElementById(id).value.trim(), old = appData.profile || {};
-    appData.profile = Object.assign({}, old, { name: v("qe-name") || old.name || "", univ: v("qe-univ") || old.univ || "", major: v("qe-major") || old.major || "", targetScore: parseInt(v("qe-score")) || old.targetScore || 700, motivation: v("qe-motivation") || old.motivation || "" });
+    appData.profile = Object.assign({}, old, { name: v("qe-name") || old.name || "", univ: v("qe-univ") || old.univ || "", major: v("qe-major") || old.major || "", targetScore: parseInt(v("qe-score")) || old.targetScore || 700 });
     saveAppData(); updateDashboard(); closeQuickEdit(); showToast("Profil dan motivasi diperbarui.");
   }
   function initBeranda() {
@@ -5388,6 +5426,7 @@ function drawCharacter(t) {
     w.notifTest5 = notifTest5;
     w.notifSaveSettings = notifSaveSettings;
     w.installApp = installApp;
+    w.setDurationMode = setDurationMode;
     w.toggleStudyPicker = toggleStudyPicker;
     w.toggleLindoSplit = toggleLindoSplit;
     w.runDiag = runDiag;
