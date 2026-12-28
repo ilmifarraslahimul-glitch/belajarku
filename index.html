@@ -1484,7 +1484,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
 
             <!-- Target Univ & Jurusan -->
             <div class="grid grid-cols-1 gap-sm">
-              <button type="button" data-open-quick-edit="true" class="flex items-center gap-md text-left rounded-[16px] border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/80 px-lg py-md min-w-0 hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+              <div  class="flex items-center gap-md text-left rounded-[16px] border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/80 px-lg py-md min-w-0 transition-colors duration-state-change">
                 <span class="w-9 h-9 rounded-[12px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
                 </span>
@@ -1492,9 +1492,9 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
                   <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">TARGET UNIV</span>
                   <span id="dash-target-univ" class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">isi target</span>
                 </div>
-              </button>
+              </div>
 
-              <button type="button" data-open-quick-edit="true" class="flex items-center gap-md text-left rounded-[16px] border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/80 px-lg py-md min-w-0 hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+              <div  class="flex items-center gap-md text-left rounded-[16px] border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/80 px-lg py-md min-w-0 transition-colors duration-state-change">
                 <span class="w-9 h-9 rounded-[12px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
                 </span>
@@ -1502,7 +1502,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
                   <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">JURUSAN</span>
                   <span id="dash-target-major" class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">isi target</span>
                 </div>
-              </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1705,56 +1705,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
 
     
 </div>
-<div id="quick-edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quick-edit-title" class="fixed inset-0 z-50 bg-light-on-surface/40 dark:bg-dark-background/70 flex items-end sm:items-center justify-center p-0 sm:p-lg">
-      <div id="quick-edit-card" class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-t-[20px] sm:rounded-[20px] border border-light-outline-variant dark:border-dark-outline-variant p-lg shadow-lg flex flex-col gap-md">
-        <div class="flex items-center justify-between gap-md pb-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
-          <div class="flex items-center gap-sm">
-            <span class="w-9 h-9 rounded-[12px] bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
-            </span>
-            <h2 id="quick-edit-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ubah Profil &amp; Target</h2>
-          </div>
-          <button id="close-quick-edit-btn" type="button" aria-label="Tutup panel ubah" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-          </button>
-        </div>
 
-        <form id="quick-edit-form" class="flex flex-col gap-md">
-          <label class="flex flex-col gap-xs w-full">
-            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">NAMA KAMU</span>
-            <input id="qe-name" type="text" placeholder="Masukkan nama kamu" class="w-full px-lg py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
-          </label>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
-            <label class="flex flex-col gap-xs w-full">
-              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">TARGET UNIV</span>
-              <input id="qe-univ" type="text" placeholder="Contoh: UGM" class="w-full px-lg py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
-            </label>
-
-            <label class="flex flex-col gap-xs w-full">
-              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">JURUSAN</span>
-              <input id="qe-major" type="text" placeholder="Contoh: Manajemen" class="w-full px-lg py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
-            </label>
-          </div>
-
-          <label class="flex flex-col gap-xs w-full">
-            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">TARGET SKOR UTBK</span>
-            <input id="qe-score" type="text" inputmode="numeric" placeholder="Contoh: 750" class="w-full px-lg py-sm rounded-[12px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
-          </label>
-
-          
-
-          <div class="flex items-center gap-md pt-xs">
-            <button id="cancel-quick-edit-btn" type="button" class="flex-1 py-md px-lg rounded-[12px] bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-high">
-              <span>Batal</span>
-            </button>
-            <button id="save-quick-edit-btn" type="button" class="flex-1 py-md px-lg rounded-[12px] bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-light-on-primary-container">
-              <span>Simpan</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
 </section>
 
         <!-- ================= PAGE 2: KALENDER BELAJAR ================= -->
@@ -2126,9 +2077,6 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
                     <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Pencapaian & Lencana Kamu
                     </h2>
-                    <button onclick="window.switchTab(9)" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
-                        <i data-lucide="settings" class="w-3.5 h-3.5"></i> Kelola di Pengaturan
-                    </button>
                 </div>
                 <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
             </div>
@@ -2223,23 +2171,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
           </p>
         </div>
       </section>
-<!-- FITUR 2: KELOLA PENCAPAIAN DI PENGATURAN -->
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg rounded-[16px] border border-light-outline-variant dark:border-dark-outline-variant shadow-sm space-y-4">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-                    <div>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Kelola Pencapaian Custom
-                        </h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            Buat target atau pencapaian khusus sesuai kebutuhan belajarmu.
-                        </p>
-                    </div>
-                    <button onclick="window.openAddAchievementModal()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-amber-500/10">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Tambah Pencapaian
-                    </button>
-                </div>
-                <div id="settings-achievement-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar"></div>
-            </div>
+
 
             <!-- Pengaturan Nilai Tryout -->
             <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-lg rounded-[16px] border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
@@ -2552,67 +2484,10 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
     </div>
 
     <!-- Modal Tambah/Edit Pencapaian Custom (Requirement 2) -->
-    <div id="achievement-modal" class="hidden fixed inset-0 z-[120] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6 space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
-                <h3 class="font-bold text-sm text-slate-900 dark:text-white" id="modal-ach-heading">Tambah Pencapaian Custom</h3>
-                <button onclick="window.closeAchievementModal()" class="text-slate-400 hover:text-slate-200 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <form onsubmit="window.saveAchievementModal(event)" class="space-y-4">
-                <input type="hidden" id="modal-ach-id" value="">
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Nama Pencapaian</label>
-                    <input type="text" id="modal-ach-title" placeholder="Contoh: Belajar Konsisten" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Deskripsi</label>
-                    <input type="text" id="modal-ach-desc" placeholder="Contoh: Belajar selama 7 hari berturut-turut" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Target Angka</label>
-                        <input type="number" id="modal-ach-req" placeholder="Contoh: 7" required min="1" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Ikon / Emoji</label>
-                        <input type="text" id="modal-ach-icon" placeholder="Contoh: 🔥" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Jenis Pencapaian</label>
-                    <select id="modal-ach-type" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
-                        <option value="streak">Hari Streak Belajar</option>
-                        <option value="sesi">Jumlah Sesi Belajar</option>
-                        <option value="to">Jumlah Tryout Diikuti</option>
-                        <option value="salah">Jumlah Evaluasi Soal</option>
-                        <option value="skor">Skor Tryout UTBK</option>
-                        <option value="custom">Target Khusus Lainnya</option>
-                    </select>
-                </div>
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="window.closeAchievementModal()" class="flex-1 py-2.5 rounded-xl font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Batal</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl font-bold text-xs bg-amber-600 hover:bg-amber-500 text-white transition">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    
 
     <!-- Modal Konfirmasi Hapus Pencapaian (Requirement 2) -->
-    <div id="confirm-delete-ach-modal" class="hidden fixed inset-0 z-[120] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-sm w-full p-6 space-y-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center">
-                    <i data-lucide="trash-2" class="w-5 h-5"></i>
-                </div>
-                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Hapus Pencapaian?</h3>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Apakah kamu yakin ingin menghapus pencapaian ini?</p>
-            <div class="flex gap-3 pt-1">
-                <button onclick="window.cancelDeleteAchievement()" class="flex-1 py-2.5 rounded-xl font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Batal</button>
-                <button onclick="window.performDeleteAchievement()" class="flex-1 py-2.5 rounded-xl font-bold text-xs bg-rose-600 hover:bg-rose-500 text-white transition">Ya, Hapus</button>
-            </div>
-        </div>
-    </div>
+    
 
     <script>(() => {
   // src/belajarku.ts
@@ -5273,32 +5148,8 @@ function drawCharacter(t) {
     initStreakMascot();
   }
   setInterval(() => { if (mascot.ready) renderStreakUI(calculateStreak()); }, 60000);
-  let qeTimer = null;
-  const stripQ = (v) => String(v || "").trim().replace(/^["\u201C\u201D']+|["\u201C\u201D']+$/g, "").trim();
-  function openQuickEdit() {
-    const m = document.getElementById("quick-edit-modal"), c = document.getElementById("quick-edit-card"); if (!m) return;
-    clearTimeout(qeTimer); const p = appData.profile || {};
-    document.getElementById("qe-name").value = p.name || ""; document.getElementById("qe-univ").value = p.univ || ""; document.getElementById("qe-major").value = p.major || "";
-    document.getElementById("qe-score").value = p.targetScore || "";
-    m.hidden = false; m.classList.remove("anim-backdrop-out"); c.classList.remove("anim-sheet-exit"); m.classList.add("anim-backdrop-in"); c.classList.add("anim-sheet-enter");
-  }
-  function closeQuickEdit() {
-    const m = document.getElementById("quick-edit-modal"), c = document.getElementById("quick-edit-card"); if (!m || m.hidden) return;
-    m.classList.remove("anim-backdrop-in"); c.classList.remove("anim-sheet-enter"); m.classList.add("anim-backdrop-out"); c.classList.add("anim-sheet-exit");
-    qeTimer = setTimeout(() => { m.hidden = true; m.classList.remove("anim-backdrop-out"); c.classList.remove("anim-sheet-exit"); }, 200);
-  }
-  function saveQuickEdit() {
-    const v = (id) => document.getElementById(id).value.trim(), old = appData.profile || {};
-    appData.profile = Object.assign({}, old, { name: v("qe-name") || old.name || "", univ: v("qe-univ") || old.univ || "", major: v("qe-major") || old.major || "", targetScore: parseInt(v("qe-score")) || old.targetScore || 700 });
-    saveAppData(); updateDashboard(); closeQuickEdit(); showToast("Profil dan motivasi diperbarui.");
-  }
   function initBeranda() {
-    document.querySelectorAll('[data-open-quick-edit="true"]').forEach((b) => b.addEventListener("click", openQuickEdit));
-    const q = (id, fn) => { const e = document.getElementById(id); if (e) e.addEventListener("click", fn); };
-    q("close-quick-edit-btn", closeQuickEdit); q("cancel-quick-edit-btn", closeQuickEdit); q("save-quick-edit-btn", saveQuickEdit); q("log-daily-study-btn", () => switchTab(4));
-    const m = document.getElementById("quick-edit-modal"); if (m) m.addEventListener("click", (e) => { if (e.target === m) closeQuickEdit(); });
-    const f = document.getElementById("quick-edit-form"); if (f) f.addEventListener("submit", (e) => { e.preventDefault(); saveQuickEdit(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeQuickEdit(); });
+    const b = document.getElementById("log-daily-study-btn"); if (b) b.addEventListener("click", () => switchTab(4));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initBeranda); else initBeranda();
   /* ===== Pengaturan (desain baru): tahan-untuk-simpan, konfirmasi, perayaan, daftar mata pelajaran ===== */
