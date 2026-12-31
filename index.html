@@ -2492,21 +2492,14 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
     <script>(() => {
   // src/belajarku.ts
   var DEFAULT_SUBJECTS = [
-    { id: "sub_pu", name: "Penalaran Umum (PU)", icon: "\u{1F9E0}" },
-    { id: "sub_pbm", name: "Pemahaman Bacaan & Menulis (PBM)", icon: "\u{1F4D6}" },
-    { id: "sub_ppu", name: "Pengetahuan & Pemahaman Umum (PPU)", icon: "\u{1F4A1}" },
-    { id: "sub_pk", name: "Pengetahuan Kuantitatif (PK)", icon: "\u{1F522}" },
-    { id: "sub_lindo", name: "Literasi Bahasa Indonesia", icon: "\u{1F1EE}\u{1F1E9}" },
-    { id: "sub_leng", name: "Literasi Bahasa Inggris", icon: "\u{1F1EC}\u{1F1E7}" },
-    { id: "sub_pm", name: "Penalaran Matematika", icon: "\u{1F4D0}" },
-    { id: "sub_fisika", name: "Fisika", icon: "\u26A1" },
-    { id: "sub_kimia", name: "Kimia", icon: "\u{1F9EA}" },
-    { id: "sub_biologi", name: "Biologi", icon: "\u{1F9EC}" },
-    { id: "sub_matematika", name: "Matematika", icon: "\u{1F4CA}" },
-    { id: "sub_ekonomi", name: "Ekonomi", icon: "\u{1F4B0}" },
-    { id: "sub_sosiologi", name: "Sosiologi", icon: "\u{1F465}" },
-    { id: "sub_geografi", name: "Geografi", icon: "\u{1F30D}" },
-    { id: "sub_sejarah", name: "Sejarah", icon: "\u{1F3DB}\uFE0F" }
+    { id: "sub_pu", name: "PU", icon: "\u{1F9E0}" },
+    { id: "sub_ppu_pbm", name: "PPU & PBM", icon: "\u{1F4D6}" },
+    { id: "sub_pk", name: "PK", icon: "\u{1F522}" },
+    { id: "sub_pm", name: "PM", icon: "\u{1F4D0}" },
+    { id: "sub_lbi_saintek", name: "LBI Saintek", icon: "\u{1F52C}" },
+    { id: "sub_lbi_soshum", name: "LBI Soshum", icon: "\u{1F30D}" },
+    { id: "sub_lbi_sastra", name: "LBI Sastra", icon: "\u{1F4DC}" },
+    { id: "sub_lbe", name: "LBE", icon: "\u{1F1EC}\u{1F1E7}" }
   ];
   var DEFAULT_ACHIEVEMENTS = [
     // Streak
@@ -2548,6 +2541,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
   var appData = {
     profile: { name: "", univ: "", major: "", targetScore: 700, motivation: "", logoB64: "" },
     subjects: [...DEFAULT_SUBJECTS],
+    subjectsVersion: 2,
     customAchievements: [],
     studyLogs: [],
     plannerTasks: [],
@@ -2660,6 +2654,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
           toLogs: parsed.toLogs || [],
           unlockedAchievements: parsed.unlockedAchievements || []
         };
+        if (parsed.subjectsVersion !== 2) { appData.subjects = [...DEFAULT_SUBJECTS]; appData.subjectsVersion = 2; }
       } catch (e) {
         console.error(e);
       }
@@ -4221,7 +4216,9 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
     const opts = { body, icon: "assets/icon-192.png", badge: "assets/icon-192.png", tag: tag || "belajarku", renotify: true, silent: !n.sound, data: { url: "./" } };
     if (n.sound) opts.vibrate = pat;
     const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
-    if (reg && reg.showNotification) await reg.showNotification(NOTIF_TITLE, opts); else new Notification(NOTIF_TITLE, opts);
+    let shown = false;
+    if (reg && reg.showNotification) { try { await reg.showNotification(NOTIF_TITLE, opts); shown = true; } catch (e) { /* coba cara lain */ } }
+    if (!shown) new Notification(NOTIF_TITLE, opts);
     if (n.sound) { playTone(); try { navigator.vibrate && navigator.vibrate(pat); } catch (e) { /* tidak didukung */ } }
   }
   function reminderText() {
@@ -4239,15 +4236,18 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
   }
   async function runTest(label) {
     const msg = "Tes notifikasi" + label + " berhasil. Ini pesan percobaan dari Belajarku.";
+    let sys = false;
     if (permState() === "granted") {
-      try { await showSysNotif(msg, "tes"); return showToast("Notifikasi sistem ditampilkan."); } catch (e) { showToast("Notifikasi sistem gagal (" + e.message + "). Memakai pengingat dalam aplikasi.", "error"); }
+      try { await showSysNotif(msg, "tes"); sys = true; } catch (e) { showToast("Notifikasi sistem gagal (" + e.message + "). Memakai pengingat dalam aplikasi.", "error"); }
     } else showToast("Izin notifikasi sistem belum aktif, jadi yang tampil hanya pengingat di dalam aplikasi.", "info");
-    inAppAlert(msg);
+    if (!document.hidden) inAppAlert(msg);
+    if (sys) showToast("Notifikasi sistem sudah dikirim. Kalau tidak terlihat di perangkat, cek mode Jangan Ganggu atau pengaturan notifikasi browser.", "info");
   }
   function needPerm() { return false; }
   function notifTestNow() { if (!needPerm()) runTest(""); }
   function notifTest5() {
-    if (needPerm() || test5Timer) return;
+    if (test5Timer) return;
+    if (permState() !== "granted") { renderPermStatus(); return showToast("Tes 5 detik butuh izin notifikasi supaya muncul saat aplikasi di-minimize. Klik Aktifkan Izin Notifikasi dulu.", "error"); }
     const btn = $n("n-test5"), due = Date.now() + 5000; let done = false;
     const tick = () => {
       const left = Math.ceil((due - Date.now()) / 1000);
@@ -4273,7 +4273,7 @@ html.dark .lh-pick-opt.sel,html[data-theme="dark"] .lh-pick-opt.sel{background:#
       if (n.smart && hasLogToday()) continue;
       const msg = reminderText();
       if (permState() === "granted") { try { await showSysNotif(msg, "pengingat-" + t); } catch (e) { /* abaikan */ } }
-      if (!document.hidden) { permState() === "granted" ? showToast(msg, "info") : inAppAlert(msg); }
+      if (!document.hidden) inAppAlert(msg);
     }
   }
   const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -5222,12 +5222,19 @@ function drawCharacter(t) {
     box.innerHTML = DAYS_D.map(([v, l]) => '<button type="button" data-d="' + v + '" aria-pressed="' + d.days.includes(v) + '" class="' + chip(d.days.includes(v)) + '">' + l + "</button>").join("");
     box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { const v = +b.dataset.d, i = d.days.indexOf(v); i < 0 ? d.days.push(v) : d.days.splice(i, 1); const on = d.days.includes(v); b.className = chip(on); b.setAttribute("aria-pressed", String(on)); }));
   }
+  function updateSmartHint() {
+    const cb = $n("notif-smart-checkbox"); if (!cb) return;
+    let h = $n("smart-hint");
+    if (!h) { h = document.createElement("p"); h.id = "smart-hint"; h.className = "font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"; (cb.closest("label") || cb.parentElement).insertAdjacentElement("afterend", h); }
+    const on = cb.checked && studiedToday();
+    h.textContent = on ? "Hari ini kamu sudah punya catatan belajar, jadi pengingat cerdas tidak akan berbunyi lagi hari ini. Matikan pilihan ini kalau ingin mencoba pengingat terjadwal." : ""; h.hidden = !on;
+  }
   function renderNotifSettings() {
     if (!$n("notif-card")) return;
     const n = getNotif(); if (!n.chips) n.chips = [...new Set(["07:00", "13:00", "17:00", "19:30", "21:00", ...n.times])];
     notifDraft = JSON.parse(JSON.stringify(n));
     $n("notif-smart-checkbox").checked = !!n.smart; $n("notif-sound-checkbox").checked = !!n.sound;
-    renderPermStatus(); renderNotifTimes(); renderNotifDays(); updateInstallUI();
+    renderPermStatus(); renderNotifTimes(); renderNotifDays(); updateInstallUI(); updateSmartHint();
     const spc = $n("set-split"); if (spc) spc.checked = prefSplit();
   }
   function askDeleteTime(t) { delTimeTarget = t; $n("delete-time-target-label").textContent = t; openAnim($n("delete-time-modal")); }
@@ -5260,6 +5267,7 @@ function drawCharacter(t) {
     const on = (id, fn) => { const e = $n(id); if (e) e.addEventListener("click", fn); };
     on("add-custom-time-btn", openCustomTime); on("save-custom-time-btn", saveCustomTime);
     on("close-custom-time-modal-btn", () => closeAnim($n("custom-time-modal"))); on("cancel-custom-time-modal-btn", () => closeAnim($n("custom-time-modal")));
+    const sc = $n("notif-smart-checkbox"); if (sc) sc.addEventListener("change", updateSmartHint);
     on("confirm-delete-time-btn", confirmDeleteTime); on("cancel-delete-time-btn", () => closeAnim($n("delete-time-modal"))); on("save-notification-btn", notifSaveSettings);
     const f = $n("custom-time-form"); if (f) f.addEventListener("submit", (e) => { e.preventDefault(); saveCustomTime(); });
     ["wheel-hour", "wheel-minute"].forEach((id) => { const el = $n(id); if (!el) return; let tm; el.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => wMark(el), 80); }); wItems(el).forEach((b, i) => b.addEventListener("click", () => wTo(el, i, true))); });
